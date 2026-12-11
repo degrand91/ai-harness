@@ -21,7 +21,7 @@
         "variation"
       ],
       "usage": {
-        "command": "curl -s -H 'Authorization: Bearer $OPENAI_API_KEY' -H 'Content-Type: application/json' -d '{\"model\":\"gpt-image-1\",\"prompt\":\"<PROMPT>\",\"n\":1,\"size\":\"1024x1024\",\"quality\":\"low\"}' https://api.openai.com/v1/images/generations | python3 -c 'import json,sys,base64; open(\"out.png\",\"wb\").write(base64.b64decode(json.load(sys.stdin)[\"data\"][0][\"b64_json\"]))'",
+        "command": "curl -s -H 'Authorization: Bearer $OPENAI_API_KEY' -H 'Content-Type: application/json' -d '{\"model\":\"gpt-image-2\",\"prompt\":\"<PROMPT>\",\"n\":1,\"size\":\"1024x1024\",\"quality\":\"low\"}' https://api.openai.com/v1/images/generations | python3 -c 'import json,sys,base64; open(\"out.png\",\"wb\").write(base64.b64decode(json.load(sys.stdin)[\"data\"][0][\"b64_json\"]))'",
         "output_format": "JSON with data[0].b64_json (base64 PNG) \u2014 no URL field; decode to file",
         "models": [
           "gpt-image-1",
