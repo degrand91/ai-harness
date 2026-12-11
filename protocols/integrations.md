@@ -64,14 +64,17 @@ failure in the handoff "Issues discovered" section and mark the feature blocked.
 ## Using an Integration
 
 The `usage.command` field in `integrations.json` provides a runnable curl template.
-Replace the placeholder tokens (e.g. `<PROMPT>`, `<TEXT>`) with actual runtime values:
+Replace the placeholder tokens (e.g. `<PROMPT>`, `<TEXT>`, `<QUALITY>`, `<SIZE>`) with actual runtime values.
+For any placeholder the task does not pin down, use `usage.defaults`. Where the integration lists
+`quality_guidance`, choose quality by what the image is for — drafts stay `low`; only final,
+user-facing assets justify `high` (it costs several times more per image):
 
 ```bash
-# Example — OpenAI image generation
+# Example — OpenAI image generation, final hero image
 curl -s \
   -H 'Authorization: Bearer $OPENAI_API_KEY' \
   -H 'Content-Type: application/json' \
-  -d '{"model":"dall-e-3","prompt":"a red apple","n":1,"size":"1024x1024"}' \
+  -d '{"model":"gpt-image-2","prompt":"a red apple","n":1,"size":"1536x1024","quality":"high"}' \
   https://api.openai.com/v1/images/generations
 ```
 
